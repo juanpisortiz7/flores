@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Detalle para Ti 🌸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,500;0,700;1,400&family=Poppins:wght=300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #FFFBF7 0%, #F3EAE3 100%);
+            --primary-color: #DDA15E; 
+            --accent-pink: #E29578;   
+            --sage-green: #83C5BE;    
+            --text-dark: #2F3E46;     
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Tarjeta Estilo Soft-Minimalism */
+        .card-container {
+            background: var(--card-bg);
+            padding: 45px 35px;
+            border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(47, 62, 70, 0.04), 0 10px 25px rgba(226, 149, 120, 0.04);
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+            font-size: 28px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 15px;
+            color: #6C757D;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Sistema de Navegación */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: scale(0.98) translateY(10px);
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Botones Principales Premium */
+        button.btn-premium {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--accent-pink) 0%, #D48162 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(226, 149, 120, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button.btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(226, 149, 120, 0.35);
+        }
+
+        button.btn-premium:disabled {
+            background: #E0E0E0;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Rejilla de Estado de Ánimo */
+        .mood-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 25px 0;
+        }
+
+        .mood-btn {
+            background: #FFFBF7;
+            border: 1.5px solid #EADBD3;
+            color: var(--text-dark);
+            padding: 16px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mood-btn:hover, .mood-btn.selected {
+            border-color: var(--accent-pink);
+            background: #FFF2ED;
+            color: var(--accent-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(226, 149, 120, 0.08);
+        }
+
+        #feedback-emocional {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--accent-pink);
+            margin: 20px 0;
+            min-height: 45px;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        /* Rejilla de Flores Renovada */
+        .grid-flores {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .flor-opcion {
+            background: #FFFFFF;
+            border: 1.5px solid #F0E6DF;
+            color: var(--text-dark);
+            padding: 14px;
+            border-radius: 18px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            transition: all 0.25s ease;
+            padding-left: 18px;
+        }
+
+        .flor-opcion span {
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .flor-opcion:hover {
+            background: #FAF5F2;
+            border-color: var(--sage-green);
+            transform: translateX(3px);
+        }
+
+        .flor-opcion:hover span {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .contador {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-pink);
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .contador.lleno {
+            color: #D66853;
+            animation: vibrar 0.3s ease;
+        }
+
+        @keyframes vibrar {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-4px); }
+            40%, 80% { transform: translateX(4px); }
+        }
+
+        /* Jarrón Estilizado */
+        .jarron-contenedor {
+            background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(244,241,238,0.9) 100%);
+            border: 2px solid #EADBD3;
+            border-radius: 20px 20px 45px 45px;
+            min-height: 140px;
+            margin: 20px 0;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 4px;
+            position: relative;
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.015);
+        }
+
+        .flor-animada {
+            font-size: 34px;
+            display: inline-block;
+            transform-origin: bottom center;
+            animation: brotarFlor 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes brotarFlor {
+            0% { transform: scale(0) translateY(30px) rotate(-15deg); opacity: 0; }
+            70% { transform: scale(1.1) translateY(-5px) rotate(5deg); }
+            100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+        }
+
+        /* Pantalla de Carga */
+        .loader {
+            padding: 30px 0;
+        }
+
+        .corazon-latido {
+            font-size: 55px;
+            animation: latidoElegante 1.4s infinite ease-in-out;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        @keyframes latidoElegante {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(226,149,120,0)); }
+            50% { transform: scale(1.12); filter: drop-shadow(0 5px 15px rgba(226,149,120,0.25)); }
+        }
+
+        /* Ramo Final y Nota */
+        #ramo-final {
+            font-size: 48px;
+            letter-spacing: -8px;
+            margin: 25px 0;
+            min-height: 70px;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.04));
+        }
+
+        .nota-carta {
+            background: #FFFDF9;
+            border-top: 3px solid var(--accent-pink);
+            padding: 28px 24px;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.02);
+            margin: 30px 0;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .nota-carta::before {
+            content: '“';
+            position: absolute;
+            top: 5px;
+            left: 18px;
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #EADBD3;
+        }
+
+        .texto-carta {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: #3D3D3D;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Lluvia de Pétalos */
+        .petalo {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 22px;
+            animation: caer 6.5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-container">
+    
+    <!-- PANTALLA 1: BIENVENIDA -->
+    <div id="pantalla1" class="screen active">
+        <h2>¡Hola! ✨</h2>
+        <p>¿Cómo se siente tu corazón el día de hoy?</p>
+        
+        <div class="mood-grid">
+            <button class="mood-btn" onclick="seleccionarMood(this, 'Deja la mochila en el suelo un ratito. Vamos a construir un refugio de flores para ti...')">Un poco pesado 🥺</button>
+            <button class="mood-btn" onclick="seleccionarMood(this, '¡Me encanta! Vamos a ponerle una pizca de magia a tu día para que sea inolvidable...')">Normal / Bien 🙂</button>
+            <button class="mood-btn" onclick="seleccionarMood(this, '¡Esa energía se contagia! Ven, vamos a celebrar algo igual de brillante que tú...')">¡Excelente! 🌟</button>
+            <button class="mood-btn" onclick="seleccionarMood(this, 'Llegaste al lugar correcto. Quédate aquí, que sobran los abrazos y mimos virtuales para ti... 💜')">Necesito un mimo 💜</button>
+        </div>
+
+        <p id="feedback-emocional"></p>
+        <button id="btn-regalo-principal" class="btn-premium" style="display:none; margin: 10px auto 0;" onclick="irAPantalla('pantalla2')">Recibir un detalle especial ✨</button>
+    </div>
+
+    <!-- PANTALLA 2: TALLER -->
+    <div id="pantalla2" class="screen">
+        <h2>Tu Jardín Personal 💐</h2>
+        <p>Elige las flores que más resuenen contigo para armar tu ramo. (Máximo 8)</p>
+        
+        <div class="grid-flores">
+            <button class="flor-opcion" onclick="agregarFlor('🌷')"><span>🌷</span> Tulipanes</button>
+            <button class="flor-opcion" onclick="agregarFlor('🌹')"><span>🌹</span> Rosas Rojas</button>
+            <button class="flor-opcion" onclick="agregarFlor('🌻')"><span>🌻</span> Girasoles</button>
+            <button class="flor-opcion" onclick="agregarFlor('💐')"><span>💐</span> Lavanda</button>
+            <button class="flor-opcion" onclick="agregarFlor('🌼')"><span>🌼</span> Margaritas</button>
+            <button class="flor-opcion" onclick="agregarFlor('🌸')"><span>🌸</span> Cerezos</button>
+        </div>
+
+        <div class="jarron-contenedor" id="jarron">
+            <span style="color: #A39A94; font-size: 14px; font-weight: 300;" id="placeholder-jarron">Tu jarrón espera tus flores...</span>
+        </div>
+
+        <div class="contador" id="contador-texto">Llevas 0 / 8 elementos</div>
+
+        <button id="btn-reclamar" class="btn-premium" disabled onclick="procesarRamo()">Envolver Ramo 💝</button>
+    </div>
+
+    <!-- PANTALLA 3: CARGA -->
+    <div id="pantalla3" class="screen">
+        <div class="loader">
+            <div class="corazon-latido">💝</div>
+            <h2>Preparando tu rincón...</h2>
+            <p>Acomodando los lazos suaves y escribiendo la nota a mano.</p>
+        </div>
+    </div>
+
+    <!-- PANTALLA 4: RESULTADO -->
+    <div id="pantalla4" class="screen">
+        <h2>Un Detalle para Ti ✨</h2>
+        
+        <div id="ramo-final"></div>
+        
+        <div class="nota-carta">
+            <span class="texto-carta" id="frase-nota"></span>
+        </div>
+
+        <button class="btn-premium" onclick="reiniciar()">Crear otro ramo 🔄</button>
+    </div>
+
+</div>
+
+<script>
+    let ramo = [];
+    const maxFlores = 8;
+
+    // BANCO DE FRASES TOTALMENTE PULIDO Y NATURAL
+    const frases = [
+        "Un ramito hecho a tu medida solo para recordarte que mereces sonreír a cada rato. ¡Espero que te alegre el día! 🌸",
+        "Dicen que los detalles cambian días enteros, pero a mí me basta con saber que logré sacarte una sonrisa. Quédate con esto. ✨",
+        "Un pequeño regalo virtual para la persona con la mirada más bonita y expresiva. Que hoy sea un día genial. 🌻",
+        "Si el día se llega a poner denso, acuérdate de respirar hondo. Te dejo un abrazo gigante guardado por aquí. 🩹🌾",
+        "Como hoy no puedo darte un abrazo, este ramo lleva un cargamento de afecto para reiniciarte el día. 🫂",
+        "Intenté buscar flores que fuesen tan bonitas como tus ojos. 🌷👁️",
+        "No te voy a mentir, este ramo es solo la excusa perfecta para colarme un ratito en tu mente hoy. 🤭🌹",
+        "Mi única meta con esto es recordarte lo increíble que es tu sonrisa. Espero que hayamos cumplido la misión con éxito. 🌸",
+        "Me enteré de que te vendría bien un mimo, así que por aquí te llega un cargamento especial directo a tu pantalla. 🚚✨",
+        "Guarda este ramo muy bien. Lleva un abrazo de repuesto por si el día se pone aburrido o hace falta energía. 🔋🩹",
+        "No solo te mando flores virtuales; te mando un pedacito de calma y una razón genuina para sonreír. ✨🌷",
+        "Para una persona espectacular, un ramo espectacular. Disfruta de tu día y no olvides lo mucho que vales. ⭐💐"
+    ];
+
+    function irAPantalla(idPantalla) {
+        document.querySelectorAll('.screen').forEach(s => {
+            s.classList.remove('active');
+            s.style.display = 'none';
+        });
+        
+        const siguiente = document.getElementById(idPantalla);
+        siguiente.style.display = 'block';
+        siguiente.offsetHeight; 
+        siguiente.classList.add('active');
+    }
+
+    function seleccionarMood(boton, mensaje) {
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+        boton.classList.add('selected');
+
+        const feedback = document.getElementById('feedback-emocional');
+        feedback.textContent = mensaje;
+        document.getElementById('btn-regalo-principal').style.display = 'inline-flex';
+    }
+
+    function agregarFlor(emoji) {
+        const contador = document.getElementById('contador-texto');
+        
+        if (ramo.length >= maxFlores) {
+            contador.classList.add('lleno');
+            setTimeout(() => contador.classList.remove('lleno'), 300);
+            return;
+        }
+
+        if (ramo.length === 0) {
+            document.getElementById('placeholder-jarron').style.display = 'none';
+        }
+
+        ramo.push(emoji);
+        
+        const jarron = document.getElementById('jarron');
+        const span = document.createElement('span');
+        span.className = 'flor-animada';
+        span.textContent = emoji;
+        jarron.appendChild(span);
+
+        contador.textContent = `Llevas ${ramo.length} / ${maxFlores} elementos`;
+        
+        if (ramo.length === maxFlores) {
+            contador.classList.add('lleno');
+        }
+
+        if (ramo.length > 0) {
+            document.getElementById('btn-reclamar').removeAttribute('disabled');
+        }
+    }
+
+    function procesarRamo() {
+        irAPantalla('pantalla3');
+        
+        setTimeout(() => {
+            document.getElementById('ramo-final').textContent = ramo.join('');
+            const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+            const contenedorFrase = document.getElementById('frase-nota');
+            contenedorFrase.textContent = '';
+            
+            irAPantalla('pantalla4');
+            efectoEscritura(contenedorFrase, fraseAleatoria);
+            iniciarLluviaPetalos();
+        }, 1800);
+    }
+
+    function efectoEscritura(elemento, texto) {
+        let i = 0;
+        elemento.textContent = "";
+        function escribir() {
+            if (i < texto.length) {
+                elemento.textContent += texto.charAt(i);
+                i++;
+                setTimeout(escribir, 35);
+            }
+        }
+        escribir();
+    }
+
+    function iniciarLluviaPetalos() {
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const petalo = document.createElement('div');
+                petalo.className = 'petalo';
+                petalo.textContent = ['🌸', '🌷', '✨', '🌼', '🍃'][Math.floor(Math.random() * 5)];
+                petalo.style.left = (Math.random() * 100) + 'vw';
+                petalo.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                document.body.appendChild(petalo);
+                
+                setTimeout(() => { petalo.remove(); }, 7000);
+            }, i * 250);
+        }
+    }
+
+    function reiniciar() {
+        ramo = [];
+        document.getElementById('jarron').innerHTML = '<span style="color: #A39A94; font-size: 14px; font-weight: 300;" id="placeholder-jarron">Tu jarrón espera tus flores...</span>';
+        
+        const contador = document.getElementById('contador-texto');
+        contador.textContent = `Llevas 0 / ${maxFlores} elementos`;
+        contador.classList.remove('lleno');
+        
+        document.getElementById('btn-reclamar').setAttribute('disabled', 'true');
+        document.getElementById('feedback-emocional').textContent = '';
+        document.getElementById('btn-regalo-principal').style.display = 'none';
+        
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+        document.querySelectorAll('.petalo').forEach(p => p.remove());
+        
+        irAPantalla('pantalla1');
+    }
+</script>
+
+</body>
+</html>
